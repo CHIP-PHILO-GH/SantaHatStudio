@@ -1,0 +1,15 @@
+01 长尾软帽、06 极光雪夜
+Twemoji © Twitter and other contributors. Santa Claus, hat extracted, cropped, recolored and decorated for 06.
+https://github.com/twitter/twemoji/blob/master/assets/svg/1f385.svg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+02 漫画红帽、05 莓果糖霜
+OpenMoji – the open-source emoji and icon project. Santa Claus, isolated hat, outline and colors adapted, star added for 05.
+https://openmoji.org/data/color/svg/1F385.svg
+These two adaptations are distributed under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+03 尖顶派对、04 森林精灵
+Templarian, Hat Santa, SVG Repo (PD License), split into shapes, colored, outlined and decorated.
+https://www.svgrepo.com/svg/370143/hat-santa
+
+本机写实帽与用户导入素材不包含在上述授权中。
