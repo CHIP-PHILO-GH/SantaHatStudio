@@ -12,4 +12,4 @@ These two adaptations are distributed under CC BY-SA 4.0 https://creativecommons
 Templarian, Hat Santa, SVG Repo (PD License), split into shapes, colored, outlined and decorated.
 https://www.svgrepo.com/svg/370143/hat-santa
 
-本机写实帽与用户导入素材不包含在上述授权中。
+经典绒帽、松针绿、冰川蓝源自用户提供的写实帽图片及其调色版本，不包含在程序源码的 MIT 授权中。

@@ -13,7 +13,8 @@ assets = root / "来顶帽子吧" / "内置"
 home = root / "来顶帽子吧"
 custom = home / "帽子"
 
-dest = home / "成品"
+default_dest = root / "成品"
+dest = default_dest
 app = QApplication(sys.argv)
 try:
     custom.mkdir(parents=True, exist_ok=True)
@@ -74,7 +75,7 @@ for path in (
 if not hats:
     QMessageBox.warning(None, "缺少帽子素材", "请完整解压发行包，保留来顶帽子吧目录。")
     sys.exit(1)
-firstHat = next(iter(hats))
+firstHat = "00_经典绒帽.png" if "00_经典绒帽.png" in hats else next(iter(hats))
 hat = hats[firstHat]
 
 
@@ -478,6 +479,24 @@ def load(j):
     sync()
 
 
+def set_output(path):
+    global dest
+    if not path:
+        return
+    dest = Path(path)
+    text = "成品" if dest == default_dest else dest.name or str(dest)
+    output_label.setText(
+        "保存到  "
+        + QFontMetrics(output_label.font()).elidedText(text, Qt.ElideMiddle, 145)
+    )
+    output_label.setToolTip(str(dest))
+    restore.setVisible(dest != default_dest)
+
+
+def choose_output():
+    set_output(QFileDialog.getExistingDirectory(win, "选择成品保存位置", str(dest)))
+
+
 def output():
     dest.mkdir(exist_ok=True)
     return dest
@@ -879,7 +898,7 @@ def refreshThumbs():
 
 
 def switch(directory):
-    global folder, dest, files, layers, current, pageKey
+    global folder, files, layers, current, pageKey
     directory = Path(directory)
     try:
         found = sorted(
@@ -906,7 +925,7 @@ def switch(directory):
     layers = [old[f][0] if f in old else [default()] for f in files]
     current = [old[f][1] if f in old else 0 for f in files]
     load(files.index(last) if last in files and not read(last).isNull() else first)
-    status.setText(f"共 {len(files)} 张   ·   成品保存在程序旁的「来顶帽子吧 / 成品」")
+    status.setText(f"共 {len(files)} 张   ·   按 Enter 保存")
     return True
 
 
@@ -968,6 +987,10 @@ layout.removeWidget(status)
 pathLabel = label(foot, "", "hint")
 foot.addStretch()
 foot.addWidget(status)
+output_label = label(foot, "", "hint")
+button(foot, "更改保存位置", choose_output)
+restore = button(foot, "恢复默认", lambda: set_output(default_dest))
+set_output(default_dest)
 pasteKey = QShortcut(QKeySequence("Ctrl+V"), win, activated=paste)
 pasteKey.setAutoRepeat(False)
 QShortcut(QKeySequence("Ctrl+O"), win, activated=pick)
@@ -978,7 +1001,7 @@ toolsBox.setEnabled(False)
 go.setText("保存图片")
 zl.setText("大小")
 al.setText("旋转")
-status.setText("成品保存在程序旁的「来顶帽子吧 / 成品」")
+status.setText("按 Enter 保存")
 screen = app.primaryScreen().availableGeometry()
 win.resize(min(1190, screen.width() - 40), min(860, screen.height() - 60))
 if __name__ == "__main__":
